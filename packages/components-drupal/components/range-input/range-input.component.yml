@@ -1,0 +1,59 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+
+name: Range input
+description: A native range input with Portland Design System styling. Provide a label and any hint or error messages separately. Custom validation must update aria-invalid and the associated error message.
+status: experimental
+
+props:
+  type: object
+  required:
+    - name
+    - id
+  properties:
+    state:
+      type: string
+      title: Input state
+      description: Use error for visual styling when application validation marks the input invalid. Set aria-invalid on input_attributes when appropriate.
+      enum:
+        - error
+        - disabled
+
+    name:
+      type: string
+
+    id:
+      type: string
+
+    value:
+      type:
+        - string
+        - number
+
+    disabled:
+      type: boolean
+      default: false
+
+    min:
+      type: number
+
+    max:
+      type: number
+
+    step:
+      type:
+        - string
+        - number
+      description: Step interval or "any".
+
+    list:
+      type: string
+      title: Datalist id
+      description: The id of a datalist element that provides tick marks.
+
+    input_attributes:
+      type: Drupal\Core\Template\Attribute
+      description: Additional input attributes, such as aria-describedby, aria-invalid, and aria-valuetext. Set ARIA attributes according to the input's actual state; the component does not add aria-invalid automatically.
+
+slots:
+  addons:
+    description: Control addons displayed alongside the range input.
