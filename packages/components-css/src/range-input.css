@@ -1,0 +1,20 @@
+@layer components {
+  .control:has(> input[type="range"]) {
+    border-width: 0;
+  }
+
+  .control > input[type="range"] {
+    width: 100%;
+    accent-color: var(--color-content-primary-emphasis);
+    cursor: pointer;
+
+    &:focus,
+    &:active {
+      accent-color: var(--color-content-primary-moderate);
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+    }
+  }
+}
