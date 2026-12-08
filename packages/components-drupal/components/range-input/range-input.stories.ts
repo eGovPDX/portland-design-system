@@ -11,36 +11,6 @@ import RangeInput from "./range-input.component.yml";
 
 type RangeStoryArgs = Omit<RangeInputProps, "type">;
 
-const renderRange = (
-  { id = "range", list, ...args }: RangeStoryArgs,
-  addons = ""
-) => {
-  const listAttributes = new DrupalAttribute().setAttribute("id", list);
-
-  return `
-    <div class="grid grid-cols-1 gap-xs">
-      <label for="${id}">Volume</label>
-      ${RangeInput.component({
-        ...args,
-        id,
-        list,
-        addons,
-      })}
-      ${
-        list
-          ? `<datalist ${listAttributes}>
-        <option value="0"></option>
-        <option value="25"></option>
-        <option value="50"></option>
-        <option value="75"></option>
-        <option value="100"></option>
-      </datalist>`
-          : ""
-      }
-    </div>
-  `;
-};
-
 const meta: Meta<RangeStoryArgs> = {
   title: "Components/Forms/Range",
   parameters: {
@@ -83,7 +53,6 @@ const meta: Meta<RangeStoryArgs> = {
     value: 25,
     disabled: false,
   },
-  render: (args) => renderRange(args),
 };
 
 export default meta;
@@ -91,6 +60,31 @@ type Story = StoryObj<RangeStoryArgs>;
 
 export const Basic: Story = {
   args: { id: "range-basic" },
+  render: ({ id = "range", list, ...args }) => {
+    const listAttributes = new DrupalAttribute().setAttribute("id", list);
+
+    return `
+      <div class="grid grid-cols-1 gap-xs">
+        <label for="${id}">Volume</label>
+        ${RangeInput.component({
+          ...args,
+          id,
+          list,
+        })}
+        ${
+          list
+            ? `<datalist ${listAttributes}>
+          <option value="0"></option>
+          <option value="25"></option>
+          <option value="50"></option>
+          <option value="75"></option>
+          <option value="100"></option>
+        </datalist>`
+            : ""
+        }
+      </div>
+    `;
+  },
 };
 
 export const Addons: StoryObj<
@@ -108,58 +102,82 @@ export const Addons: StoryObj<
     },
   },
   args: { prefix: true, suffix: true },
-  render: ({ prefix, suffix, list: _list, ...args }) => {
-    const renderAddons = (id: string, decorative: boolean) =>
-      [
-        prefix &&
-          ControlAddon.component({
-            id,
-            orientation: "start",
-            content: decorative
-              ? Icon.component({ icon: anglesLeft.name, size: "sm" })
-              : "Quiet",
-            decorative,
-            describeControl: !decorative,
-          }),
-        suffix &&
-          ControlAddon.component({
-            id,
-            orientation: "end",
-            content: decorative
-              ? Icon.component({ icon: anglesRight.name, size: "sm" })
-              : "Loud",
-            decorative,
-            describeControl: !decorative,
-          }),
-      ]
-        .filter(Boolean)
-        .join("");
-
-    return `
-      <div class="grid grid-cols-1 gap-xl">
-        <div>
-          <div class="font-semibold text-heading-lg">With text addons that are announced</div>
-          ${renderRange(
-            {
-              ...args,
-              id: "range-text",
-              name: "range-text",
-            },
-            renderAddons("range-text", false)
-          )}
-        </div>
-        <div>
-          <div class="font-semibold text-heading-lg">With icon addons that are not announced</div>
-          ${renderRange(
-            {
-              ...args,
-              id: "range-icon",
-              name: "range-icon",
-            },
-            renderAddons("range-icon", true)
-          )}
-        </div>
+  render: ({ prefix, suffix, ...args }) => `
+    <div class="grid grid-cols-1 gap-xl">
+      <div>
+        <label class="mb-xs block" for="range-text">
+          Range input with announced addons
+        </label>
+        ${RangeInput.component({
+          ...args,
+          id: "range-text",
+          name: "range-text",
+          addons: `
+            ${
+              prefix
+                ? ControlAddon.component({
+                    id: "range-text",
+                    content: "Quiet",
+                    orientation: "start",
+                    decorative: false,
+                    describeControl: true,
+                  })
+                : ""
+            }
+            ${
+              suffix
+                ? ControlAddon.component({
+                    id: "range-text",
+                    content: "Loud",
+                    orientation: "end",
+                    decorative: false,
+                    describeControl: true,
+                  })
+                : ""
+            }
+          `,
+        })}
       </div>
-    `;
-  },
+      <div>
+        <label class="mb-xs block" for="range-icon">
+          Range input with unannounced addons
+        </label>
+        ${RangeInput.component({
+          ...args,
+          id: "range-icon",
+          name: "range-icon",
+          addons: `
+            ${
+              prefix
+                ? ControlAddon.component({
+                    id: "range-icon",
+                    content: Icon.component({
+                      icon: anglesLeft.name,
+                      size: "sm",
+                    }),
+                    orientation: "start",
+                    decorative: true,
+                    describeControl: false,
+                  })
+                : ""
+            }
+            ${
+              suffix
+                ? ControlAddon.component({
+                    id: "range-icon",
+                    content: Icon.component({
+                      icon: anglesRight.name,
+                      size: "sm",
+                    }),
+                    orientation: "end",
+                    decorative: true,
+                    describeControl: false,
+                  })
+                : ""
+            }
+          `,
+        })}
+      </div>
+    </div>
+  `,
 };

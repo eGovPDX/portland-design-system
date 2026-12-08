@@ -41,9 +41,8 @@ props:
 
     step:
       type:
-        - string
         - number
-      description: Step interval or "any".
+      description: Step interval.
 
     list:
       type: string
