@@ -77,4 +77,10 @@ export interface NumberInputProps extends InputProps<"number"> {
   list?: string;
 }
 
+export interface CheckboxProps
+  extends Omit<InputProps<"checkbox">, "placeholder" | "readOnly"> {
+  checked?: boolean;
+  indeterminate?: boolean;
+}
+
 export type AnyInputProps = TextInputProps | NumberInputProps;

@@ -1,0 +1,16 @@
+@import "@cityofportland/components-css/input.css";
+
+@layer components {
+  .control.checkbox {
+    @apply w-auto;
+    border-width: 0;
+  }
+
+  .control.checkbox:has(> input) {
+    grid-template-columns: max-content;
+  }
+
+  .control.checkbox > input {
+    grid-column: 1;
+  }
+}

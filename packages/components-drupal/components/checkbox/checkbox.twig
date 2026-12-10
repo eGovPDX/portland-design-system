@@ -1,0 +1,16 @@
+{% extends 'portland_components:input' %}
+
+{% set wrapper_attributes = wrapper_attributes|default(create_attribute()).addClass('checkbox') %}
+{% set input_attributes = input_attributes|default(create_attribute()) %}
+
+{% if checked %}
+  {% set input_attributes = input_attributes.setAttribute('checked', true) %}
+{% endif %}
+
+{% if indeterminate %}
+  {% set input_attributes = input_attributes
+    .setAttribute('data-indeterminate', 'true')
+    .setAttribute('aria-checked', 'mixed') %}
+{% endif %}
+
+{% set type = 'checkbox' %}
