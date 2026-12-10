@@ -13,26 +13,23 @@
       .input__addon {
         &.control__addon--start,
         &.input__addon--start {
-          grid-row: 1;
-          grid-column: 1;
-
+          @apply row-1;
+          @apply col-1;
           @apply px-xs;
         }
 
         &.control__addon--end,
         &.input__addon--end {
-          grid-row: 1;
-          grid-column: 3;
-
+          @apply row-1;
+          @apply col-3;
           @apply px-xs;
         }
       }
     }
 
     > input {
-      grid-row: 1;
-      grid-column: 2;
-
+      @apply row-1;
+      @apply col-2;
       @apply p-xs;
 
       &:has(~ .control__addon--start, ~ .input__addon--start) {
@@ -41,6 +38,70 @@
 
       &:has(~ .control__addon--end, ~ .input__addon--end) {
         @apply pr-none;
+      }
+    }
+
+    &:has(> input[type="range"]) {
+      @apply border-0;
+
+      &:has(> :disabled),
+      &.control--disabled {
+        @apply bg-inherit;
+        @apply text-inherit;
+
+        > input[type="range"] {
+          &::-webkit-slider-runnable-track,
+          &::-moz-range-track {
+            @apply border-disabled-subtle;
+            background: var(
+              --background-color-disabled-moderate,
+              theme(--background-color-disabled-moderate)
+            );
+          }
+
+          &::-webkit-slider-thumb,
+          &::-moz-range-thumb {
+            @apply border-disabled-moderate;
+            background: var(
+              --background-color-disabled-subtle,
+              theme(--background-color-disabled-subtle)
+            );
+          }
+        }
+      }
+    }
+
+    > input[type="range"] {
+      @apply appearance-none;
+      @apply w-full;
+      @apply px-none;
+      @apply py-xs;
+
+      &::-webkit-slider-runnable-track,
+      &::-moz-range-track {
+        @apply h-scale-500;
+        @apply rounded-full;
+        @apply border-sm;
+        @apply border-standard-default-subtle;
+        background: var(
+          --background-color-standard-default-moderate,
+          theme(--background-color-standard-default-moderate)
+        );
+      }
+
+      &::-webkit-slider-thumb,
+      &::-moz-range-thumb {
+        @apply appearance-none;
+        @apply -mt-px;
+        @apply w-scale-500;
+        @apply h-scale-500;
+        @apply border-2;
+        @apply border-standard-default-emphasis;
+        @apply rounded-full;
+        background: var(
+          --background-color-standard-default-emphasis,
+          theme(--background-color-standard-default-emphasis)
+        );
       }
     }
   }
