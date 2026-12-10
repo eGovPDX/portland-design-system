@@ -1,0 +1,65 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+
+name: Checkbox
+description: A native HTML checkbox with Portland Design System styling.
+status: experimental
+
+props:
+  type: object
+  required:
+    - name
+    - id
+  properties:
+    name:
+      type: string
+
+    id:
+      type: string
+
+    value:
+      type: string
+      default: "1"
+
+    checked:
+      type: boolean
+      default: false
+
+    indeterminate:
+      type: boolean
+      title: Indeterminate
+      description: Whether the checkbox is in a partially selected state
+      default: false
+
+    required:
+      type: boolean
+      default: false
+
+    disabled:
+      type: boolean
+      default: false
+
+    state:
+      type: string
+      title: Checkbox state
+      description: Visual state of the checkbox
+      enum:
+        - error
+        - disabled
+
+slots:
+  before:
+    description: Slot prior to the checkbox control wrapper
+  content:
+    description: Slot for additional content inside the checkbox control wrapper
+  addons:
+    description: Slot for addons inside the checkbox control wrapper
+  after:
+    description: Slot after the checkbox control wrapper
+
+libraryOverrides:
+  dependencies:
+    - core/once
+  js:
+    checkbox.js:
+      attributes:
+        type: module
