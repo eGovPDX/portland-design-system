@@ -1,0 +1,12 @@
+{% extends 'portland_components:input' %}
+
+{% set input_attributes = input_attributes|default(create_attribute()) %}
+
+{% set input_attributes = input_attributes
+  .setAttribute('min', min ?? null)
+  .setAttribute('max', max ?? null)
+  .setAttribute('step', step ?? null)
+  .setAttribute('list', list|default(null)|escape)
+%}
+
+{% set type = 'range' %}

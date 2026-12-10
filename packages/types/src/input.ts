@@ -77,4 +77,14 @@ export interface NumberInputProps extends InputProps<"number"> {
   list?: string;
 }
 
-export type AnyInputProps = TextInputProps | NumberInputProps;
+export interface RangeInputProps extends Omit<
+  InputProps<"range">,
+  "placeholder" | "readOnly" | "required"
+> {
+  min?: number;
+  max?: number;
+  step?: number | "any";
+  list?: string;
+}
+
+export type AnyInputProps = TextInputProps | NumberInputProps | RangeInputProps;
