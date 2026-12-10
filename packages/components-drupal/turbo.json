@@ -7,10 +7,7 @@
       "outputs": ["dist/**"]
     },
     "storybook": {
-      "dependsOn": [
-        "@cityofportland/design-tokens#build",
-        "@cityofportland/icons#build"
-      ],
+      "dependsOn": ["@cityofportland/icons#build"],
       "with": [
         "@cityofportland/components-css#dev",
         "@cityofportland/design-tokens#dev",
