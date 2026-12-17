@@ -13,26 +13,23 @@
       .input__addon {
         &.control__addon--start,
         &.input__addon--start {
-          grid-row: 1;
-          grid-column: 1;
-
+          @apply row-1;
+          @apply col-1;
           @apply px-xs;
         }
 
         &.control__addon--end,
         &.input__addon--end {
-          grid-row: 1;
-          grid-column: 3;
-
+          @apply row-1;
+          @apply col-3;
           @apply px-xs;
         }
       }
     }
 
     > input {
-      grid-row: 1;
-      grid-column: 2;
-
+      @apply row-1;
+      @apply col-2;
       @apply p-xs;
 
       &:has(~ .control__addon--start, ~ .input__addon--start) {
@@ -41,6 +38,124 @@
 
       &:has(~ .control__addon--end, ~ .input__addon--end) {
         @apply pr-none;
+      }
+    }
+
+    &:has(> input[type="range"]) {
+      @apply border-0;
+
+      grid-template-columns: max-content minmax(0, 1fr) max-content max-content;
+
+      &:has(> :disabled),
+      &.control--disabled {
+        @apply bg-inherit;
+        @apply text-inherit;
+
+        > input[type="range"] {
+          --range-fill-color: var(
+            --background-color-disabled-emphasis,
+            theme(--background-color-disabled-emphasis)
+          );
+
+          &::-moz-range-track {
+            @apply border-disabled-subtle;
+          }
+        }
+      }
+    }
+
+    > .range-input__value {
+      grid-row: 1;
+      grid-column: 4;
+      padding-inline-start: var(--spacing-xs, 0.5rem);
+    }
+
+    > input[type="range"] {
+      @apply w-full;
+      @apply px-none;
+      @apply py-xs;
+
+      @supports selector(::-webkit-slider-thumb) and
+        (not selector(::-moz-range-progress)) {
+        @apply appearance-none;
+
+        --range-fill-color: var(
+          --text-color-standard-default-emphasis,
+          theme(--text-color-standard-default-emphasis)
+        );
+
+        &:focus {
+          --range-fill-color: var(
+            --background-color-primary-moderate,
+            theme(--background-color-primary-moderate)
+          );
+        }
+
+        &::-webkit-slider-runnable-track {
+          @apply h-scale-200;
+          @apply rounded-full;
+          background: var(
+            --background-color-standard-default-emphasis,
+            theme(--background-color-standard-default-emphasis)
+          );
+        }
+
+        &::-webkit-slider-thumb {
+          @apply appearance-none;
+          @apply w-scale-500;
+          @apply h-scale-500;
+          @apply border-0;
+          @apply rounded-full;
+          margin-top: calc(
+            (
+                var(--scale-200, theme(--scale-200)) -
+                  var(--scale-500, theme(--scale-500))
+              ) /
+              2
+          );
+          background: var(--range-fill-color);
+        }
+      }
+
+      @supports selector(::-moz-range-progress) {
+        @apply appearance-none;
+
+        --range-track-color: var(
+          --background-color-standard-default-emphasis,
+          theme(--background-color-standard-default-emphasis)
+        );
+        --range-fill-color: var(
+          --text-color-standard-default-emphasis,
+          theme(--text-color-standard-default-emphasis)
+        );
+
+        &:focus {
+          --range-fill-color: var(
+            --background-color-primary-moderate,
+            theme(--background-color-primary-moderate)
+          );
+        }
+
+        &::-moz-range-track {
+          @apply h-scale-200;
+          @apply rounded-full;
+          background: var(--range-track-color);
+        }
+
+        &::-moz-range-progress {
+          @apply h-scale-200;
+          @apply rounded-full;
+          background: var(--range-fill-color);
+        }
+
+        &::-moz-range-thumb {
+          @apply appearance-none;
+          @apply w-scale-500;
+          @apply h-scale-500;
+          @apply border-0;
+          @apply rounded-full;
+          background: var(--range-fill-color);
+        }
       }
     }
   }
