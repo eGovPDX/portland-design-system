@@ -56,6 +56,8 @@ props:
 slots:
   addons:
     description: Control addons displayed alongside the range input.
+  value_display:
+    description: Hidden from assistive technology. Include an element with data-range-value to receive the current numeric value.
 
 libraryOverrides:
   dependencies:

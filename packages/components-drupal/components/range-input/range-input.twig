@@ -7,11 +7,19 @@
   .setAttribute('max', max ?? null)
   .setAttribute('step', step ?? null)
   .setAttribute('list', list|default(null)|escape)
+  .setAttribute('data-range-value-target', id ~ '__range-value')
 %}
 
 {% set type = 'range' %}
 
-{% block addons %}
-  {{ parent() }}
-  <span class="range-input__value" data-range-value aria-hidden="true">{{ value ?? '' }}</span>
+{% block after_addons %}
+  <span id="{{ id ~ '__range-value' }}" class="range-input__value" aria-hidden="true">
+    {% block value_display %}
+      {% if value_display is defined and value_display is not null %}
+        {{ value_display }}
+      {% else %}
+        <span data-range-value>{{ value ?? '' }}</span>
+      {% endif %}
+    {% endblock %}
+  </span>
 {% endblock %}

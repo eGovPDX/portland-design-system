@@ -1,21 +1,32 @@
 /** @type {DrupalBehavior} */
 Drupal.behaviors["@cityofportland/components-drupal/range-input"] = {
   attach: (context) => {
-    const selector = ".control:has(> .range-input__value)";
-    const wrappers = [
+    const selector = 'input[type="range"][data-range-value-target]';
+    const inputs = [
       ...(context instanceof Element && context.matches(selector)
         ? [context]
         : []),
       ...context.querySelectorAll(selector),
     ];
 
-    once("@cityofportland/components-drupal/range-input", wrappers).forEach(
-      (wrapper) => {
-        const input = wrapper.querySelector('input[type="range"]');
-        const output = wrapper.querySelector("[data-range-value]");
+    once("@cityofportland/components-drupal/range-input", inputs).forEach(
+      (input) => {
+        if (!(input instanceof HTMLInputElement)) {
+          console.error("Range value target is not attached to an input.");
+          return;
+        }
 
-        if (!(input instanceof HTMLInputElement) || !output) {
-          console.error("Range input is missing its input or value display.");
+        const targetId = input.dataset.rangeValueTarget;
+        if (!targetId) {
+          console.error("Range input is missing its value display ID.");
+          return;
+        }
+
+        const display = input.ownerDocument.getElementById(targetId);
+        const output = display?.querySelector("[data-range-value]");
+
+        if (!output) {
+          console.error("Range input is missing its value display target.");
           return;
         }
 
