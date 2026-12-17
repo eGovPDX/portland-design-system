@@ -1,15 +1,13 @@
 import { anglesLeft, anglesRight } from "@cityofportland/icons";
 import type { RangeInputProps } from "@cityofportland/types/input";
 import type { Meta, StoryObj } from "@storybook/html-vite";
-import { DrupalAttribute } from "drupal-attribute";
-
 import "../control/control.component.yml";
 import "../input/input.component.yml";
 import ControlAddon from "../control/control-addon/control-addon.component.yml";
 import Icon from "../icon/icon.component.yml";
 import RangeInput from "./range-input.component.yml";
 
-type RangeStoryArgs = Omit<RangeInputProps, "type">;
+type RangeStoryArgs = Omit<RangeInputProps, "type" | "list">;
 
 const meta: Meta<RangeStoryArgs> = {
   title: "Components/Forms/Range",
@@ -17,17 +15,13 @@ const meta: Meta<RangeStoryArgs> = {
     docs: {
       description: {
         component:
-          "A native range input. Use arrow keys, Home, End, or Page Up and Page Down to change the value, or click or drag the slider. Tick-mark rendering and key behavior depend on the browser. The label is an example, not part of the component.",
+          "A native range input. Use arrow keys, Home, End, or Page Up and Page Down to change the value, or click or drag the slider. Key behavior depends on the browser. The label is an example, not part of the component.",
       },
     },
   },
   argTypes: {
     id: { control: "text", description: "The input id" },
     name: { control: "text", description: "The submitted input name" },
-    list: {
-      control: "text",
-      description: "The id of the example datalist; clear to omit tick marks",
-    },
     min: { control: "number", description: "The minimum allowed value" },
     max: { control: "number", description: "The maximum allowed value" },
     step: {
@@ -49,7 +43,6 @@ const meta: Meta<RangeStoryArgs> = {
     min: 0,
     max: 100,
     step: 5,
-    list: "range-ticks",
     value: 25,
     disabled: false,
   },
@@ -60,37 +53,21 @@ type Story = StoryObj<RangeStoryArgs>;
 
 export const Basic: Story = {
   args: { id: "range-basic" },
-  render: ({ id = "range", list, ...args }) => {
-    const listAttributes = new DrupalAttribute().setAttribute("id", list);
-
-    return `
+  render: ({ id = "range", ...args }) => `
       <div class="grid grid-cols-1 gap-xs">
         <label for="${id}">Volume</label>
         ${RangeInput.component({
           ...args,
           id,
-          list,
         })}
-        ${
-          list
-            ? `<datalist ${listAttributes}>
-          <option value="0"></option>
-          <option value="25"></option>
-          <option value="50"></option>
-          <option value="75"></option>
-          <option value="100"></option>
-        </datalist>`
-            : ""
-        }
       </div>
-    `;
-  },
+    `,
 };
 
 export const Addons: StoryObj<
-  Omit<RangeStoryArgs, "list"> & { prefix: boolean; suffix: boolean }
+  RangeStoryArgs & { prefix: boolean; suffix: boolean }
 > = {
-  parameters: { controls: { exclude: ["id", "name", "list"] } },
+  parameters: { controls: { exclude: ["id", "name"] } },
   argTypes: {
     prefix: {
       control: "boolean",

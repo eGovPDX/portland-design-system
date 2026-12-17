@@ -10,3 +10,8 @@
 %}
 
 {% set type = 'range' %}
+
+{% block addons %}
+  {{ parent() }}
+  <span class="range-input__value" data-range-value aria-hidden="true">{{ value ?? '' }}</span>
+{% endblock %}

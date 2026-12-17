@@ -44,64 +44,118 @@
     &:has(> input[type="range"]) {
       @apply border-0;
 
+      grid-template-columns: max-content minmax(0, 1fr) max-content max-content;
+
       &:has(> :disabled),
       &.control--disabled {
         @apply bg-inherit;
         @apply text-inherit;
 
         > input[type="range"] {
-          &::-webkit-slider-runnable-track,
+          --range-fill-color: var(
+            --background-color-disabled-emphasis,
+            theme(--background-color-disabled-emphasis)
+          );
+
           &::-moz-range-track {
             @apply border-disabled-subtle;
-            background: var(
-              --background-color-disabled-moderate,
-              theme(--background-color-disabled-moderate)
-            );
-          }
-
-          &::-webkit-slider-thumb,
-          &::-moz-range-thumb {
-            @apply border-disabled-moderate;
-            background: var(
-              --background-color-disabled-subtle,
-              theme(--background-color-disabled-subtle)
-            );
           }
         }
       }
     }
 
+    > .range-input__value {
+      grid-row: 1;
+      grid-column: 4;
+      padding-inline-start: var(--spacing-xs, 0.5rem);
+    }
+
     > input[type="range"] {
-      @apply appearance-none;
       @apply w-full;
       @apply px-none;
       @apply py-xs;
 
-      &::-webkit-slider-runnable-track,
-      &::-moz-range-track {
-        @apply h-scale-500;
-        @apply rounded-full;
-        @apply border-sm;
-        @apply border-standard-default-subtle;
-        background: var(
-          --background-color-standard-default-moderate,
-          theme(--background-color-standard-default-moderate)
+      @supports selector(::-webkit-slider-thumb) and
+        (not selector(::-moz-range-progress)) {
+        @apply appearance-none;
+
+        --range-fill-color: var(
+          --text-color-standard-default-emphasis,
+          theme(--text-color-standard-default-emphasis)
         );
+
+        &:focus {
+          --range-fill-color: var(
+            --background-color-primary-moderate,
+            theme(--background-color-primary-moderate)
+          );
+        }
+
+        &::-webkit-slider-runnable-track {
+          @apply h-scale-200;
+          @apply rounded-full;
+          background: var(
+            --background-color-standard-default-emphasis,
+            theme(--background-color-standard-default-emphasis)
+          );
+        }
+
+        &::-webkit-slider-thumb {
+          @apply appearance-none;
+          @apply w-scale-500;
+          @apply h-scale-500;
+          @apply border-0;
+          @apply rounded-full;
+          margin-top: calc(
+            (
+                var(--scale-200, theme(--scale-200)) -
+                  var(--scale-500, theme(--scale-500))
+              ) /
+              2
+          );
+          background: var(--range-fill-color);
+        }
       }
 
-      &::-webkit-slider-thumb,
-      &::-moz-range-thumb {
+      @supports selector(::-moz-range-progress) {
         @apply appearance-none;
-        @apply -mt-px;
-        @apply w-scale-500;
-        @apply h-scale-500;
-        @apply border-2;
-        @apply border-standard-default-emphasis;
-        @apply rounded-full;
-        background: var(
+
+        --range-track-color: var(
           --background-color-standard-default-emphasis,
           theme(--background-color-standard-default-emphasis)
         );
+        --range-fill-color: var(
+          --text-color-standard-default-emphasis,
+          theme(--text-color-standard-default-emphasis)
+        );
+
+        &:focus {
+          --range-fill-color: var(
+            --background-color-primary-moderate,
+            theme(--background-color-primary-moderate)
+          );
+        }
+
+        &::-moz-range-track {
+          @apply h-scale-200;
+          @apply rounded-full;
+          background: var(--range-track-color);
+        }
+
+        &::-moz-range-progress {
+          @apply h-scale-200;
+          @apply rounded-full;
+          background: var(--range-fill-color);
+        }
+
+        &::-moz-range-thumb {
+          @apply appearance-none;
+          @apply w-scale-500;
+          @apply h-scale-500;
+          @apply border-0;
+          @apply rounded-full;
+          background: var(--range-fill-color);
+        }
       }
     }
   }
